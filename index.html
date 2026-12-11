@@ -29,11 +29,17 @@ img{display:block;max-width:100%}a{color:inherit}
 .wrap{width:min(1100px,92vw);margin:0 auto}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1}
 .top{position:sticky;top:0;z-index:30;background:rgba(42,36,32,.96);backdrop-filter:blur(8px);color:var(--cream)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .logo{font-family:Fraunces,serif;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
 .logo span{color:#e6a77f}
 .top nav{display:flex;gap:22px;font-size:14px;font-weight:500}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;color:#e6a77f}
+.burger{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:transparent;color:var(--cream);cursor:pointer;align-items:center;justify-content:center;flex:none}
+.burger svg{width:22px;height:22px}
+.mnav{display:none;position:absolute;left:0;right:0;top:60px;background:#2a2420;border-top:1px solid rgba(255,255,255,.1);padding:8px 4vw 14px;box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.mnav.open{display:block}
+.mnav a{display:block;padding:14px 4px;font-weight:500;font-size:17px;text-decoration:none;color:var(--cream);border-bottom:1px solid rgba(255,255,255,.08)}
+.mnav a:last-child{border-bottom:0}
 .call{background:var(--terra);color:#fff;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .hero{background:var(--ink);color:var(--cream)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 72px}
@@ -58,15 +64,15 @@ section{padding:80px 0}
 .menus{background:var(--sage);color:#f4efe3;border-radius:20px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}
 .menus h3{font-size:24px;margin-bottom:4px}.menus p{opacity:.9;max-width:34em}
 .menus .btn{background:#fff;color:var(--sage)}
-.chips{position:sticky;top:60px;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);margin:0 -4vw 26px;padding:10px 4vw;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips{position:sticky;top:60px;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);margin:0 -4vw 26px;padding:10px 4vw;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;text-decoration:none;font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.chips a{flex:none;white-space:nowrap;text-decoration:none;font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
 .chips a:hover{background:var(--terra);color:#fff;border-color:var(--terra)}
 .menu{columns:2;column-gap:36px}
 .cat{break-inside:avoid;margin-bottom:34px}
 .cat h3{font-size:24px;color:var(--terra2);margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--terra)}
 .cat ul{list-style:none}
-.cat li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cat li{flex-wrap:wrap;display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .cat .n{font-weight:500;font-size:15.5px}
 .cat small{display:block;font-weight:400;color:var(--mut);font-size:13px;line-height:1.4}
 .cat i{flex:1;border-bottom:2px dotted #d9c6aa;transform:translateY(-4px);min-width:12px}
@@ -103,8 +109,8 @@ footer a{color:#e6a77f}
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .fab svg{width:30px;height:30px;fill:#fff}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding:36px 0 52px}.heroimg{aspect-ratio:4/3;border-radius:22px 22px 22px 70px}.gal .grid{grid-template-columns:repeat(2,1fr)}.revs{grid-template-columns:1fr}.visit .wrap{grid-template-columns:1fr}.menu{columns:1}}
-@media(max-width:760px){.top nav{display:none}section{padding:56px 0}.logo{font-size:16px}.call{padding:7px 11px;font-size:13px}.btns .btn{flex:1 1 auto;justify-content:center}.map,.map iframe{min-height:300px}.card{padding:20px}.menus{padding:22px}}
-@media(max-width:380px){.call .num{display:none}}
+@media(max-width:760px){.top nav{display:none}.burger{display:inline-flex}.top .wrap{gap:8px}.logo{margin-right:auto}.chips{padding:8px 4vw;margin-bottom:20px}.chips a{padding:7px 13px;font-size:13.5px}section{padding:56px 0}.logo{font-size:16px}.call{padding:7px 11px;font-size:13px}.btns .btn{flex:1 1 auto;justify-content:center}.map,.map iframe{min-height:300px}.card{padding:20px}.menus{padding:22px}}
+@media(max-width:520px){.call .num{display:none}.logo{font-size:15px}.call{padding:8px 12px}.ask{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -112,6 +118,8 @@ footer a{color:#e6a77f}
   <a class="logo" href="#">El Rincón de <span>Vistanevada</span></a>
   <nav><a href="#carta">Carta</a><a href="#fotos">Fotos</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visítanos</a></nav>
   <a class="call" href="tel:+34614774604">Reservas<span class="num"> · 614 774 604</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="mnav" id="mnav"><a href="#carta">Carta</a><a href="#fotos">Fotos</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visítanos</a></div>
 </div></header>
 
 <section class="hero" style="padding:0">
@@ -143,7 +151,7 @@ footer a{color:#e6a77f}
     </div>
     <nav class="chips" aria-label="Categorías de la carta"><a href="#empezar">Para empezar</a><a href="#picar">Para picar en caliente</a><a href="#mar">Del mar</a><a href="#tostas">Tostas</a><a href="#clasicos">Los clásicos del club</a></nav>
     <div class="menu">
-      <article class="cat" id="empezar"><h3>Para empezar</h3><ul><li><span class="n">Tomate aliñado / AOVE</span><i></i><b>3 €</b></li><li><span class="n">Ensalada templada de rulo de cabra<small>con frutos secos y vinagreta de Módena</small></span><i></i><b>12 €</b></li><li><span class="n">Tomate con ventresca</span><i></i><a class="ask" href="https://wa.me/34614774604?text=Hola%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20tomate%20con%20ventresca%3F" target="_blank" rel="noopener">Consultar precio</a></li></ul></article>
+      <article class="cat" id="empezar"><h3>Para empezar</h3><ul><li><span class="n">Tomate aliñado / AOVE</span><i></i><b>3 €</b></li><li><span class="n">Ensalada templada de rulo de cabra<small>con frutos secos y vinagreta de Módena</small></span><i></i><b>12 €</b></li><li><span class="n">Tomate con ventresca</span><i></i><a class="ask" href="https://wa.me/34614774604?text=Hola%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20tomate%20con%20ventresca%3F" target="_blank" rel="noopener">Consultar por WhatsApp</a></li></ul></article>
       <article class="cat" id="picar"><h3>Para picar en caliente</h3><ul><li><span class="n">Croquetas de jamón<small>6 unidades</small></span><i></i><b>6 €</b></li><li><span class="n">Patatas bravas / alioli</span><i></i><b>9 €</b></li><li><span class="n">Torreznos crujientes</span><i></i><b>9 €</b></li><li><span class="n">Morcilla de Burgos</span><i></i><b>9 €</b></li><li><span class="n">Chorizo a la sidra</span><i></i><b>9 €</b></li><li><span class="n">Palitos de mozzarella<small>con mermelada de frutas</small></span><i></i><b>11 €</b></li><li><span class="n">Tiras de pollo crujientes<small>con salsa de miel y mostaza</small></span><i></i><b>12 €</b></li><li><span class="n">Oreja a la plancha</span><i></i><b>12 €</b></li><li><span class="n">Huevos rotos con jamón ibérico</span><i></i><b>13 €</b></li><li><span class="n">Laminado de entrecot (200 g)<small>con sal Maldon, acompañado de patatas fritas</small></span><i></i><b>14 €</b></li></ul></article>
       <article class="cat" id="mar"><h3>Del mar</h3><ul><li><span class="n">Bienmesabe</span><i></i><b>10 €</b></li><li><span class="n">Mejillones al vapor</span><i></i><b>10 €</b></li><li><span class="n">Boquerones fritos</span><i></i><b>12 €</b></li><li><span class="n">Calamares a la romana</span><i></i><b>13 €</b></li></ul><p class="sub">Sugerencias del día: consulta a nuestro equipo.</p></article>
       <article class="cat" id="tostas"><h3>Tostas</h3><ul><li><span class="n">Salmón ahumado con tomate</span><i></i><b>7 €</b></li><li><span class="n">Anchoas con tomate</span><i></i><b>7 €</b></li><li><span class="n">Atún con pimientos rojos</span><i></i><b>7 €</b></li><li><span class="n">Rulo de cabra con cebolla caramelizada</span><i></i><b>7 €</b></li></ul></article>
@@ -199,13 +207,17 @@ footer a{color:#e6a77f}
 
 <footer><div class="wrap">
   <span>© Club Social El Rincón de Vistanevada · C/ del Limonero, 10 · Galapagar</span>
-  <span>Reservas: <a href="tel:+34614774604">614 774 604</a></span>
+  <span>Reservas: <a href="tel:+34614774604">614 774 604</a> · <a href="https://wa.me/34614774604" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;padding:8px 0;display:inline-block">WhatsApp</a></span>
 </div></footer>
 
 <a class="fab" href="https://wa.me/34614774604" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>
 
 <script>
 // Lunes 18:00–0:00 · Martes a domingo 12:30–0:00
+const bg=document.getElementById("burger"),mn=document.getElementById("mnav");
+const setMenu=o=>{mn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};
+bg.addEventListener("click",()=>setMenu(!mn.classList.contains("open")));
+mn.addEventListener("click",e=>{if(e.target.tagName==="A")setMenu(false)});
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const OPENS=[1080,750,750,750,750,750,750];
 const fmt=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
